@@ -1,0 +1,793 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>VOCALEKS Coaching — Plateforme élèves</title>
+<meta name="description" content="Plateforme élèves VOCALEKS — Académie de chant en ligne par Alexandre Guimond. Capsules par niveau, séances, retours vidéo et journal de pratique." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f6f6fa; --surface:#ffffff; --surface2:#eef0f7; --ink:#131a36; --muted:#5b6280;
+    --line:#dde1ee; --navy:#101736; --navy2:#1a2350; --coral:#ff6a57; --violet:#7a5cff;
+    --grad:linear-gradient(92deg,#ff6a57 0%,#e14e8a 48%,#7a5cff 100%);
+    --ok:#1d9e75; --warn-bg:#fff4e8; --warn-ink:#8a4b12;
+    --shadow:0 10px 30px rgba(16,23,54,.08);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a0e22; --surface:#121836; --surface2:#1a2049; --ink:#eef0ff; --muted:#a6abd0;
+      --line:#262e5e; --navy:#0a0e22; --navy2:#121836;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+      --warn-bg:#2a1f10; --warn-ink:#f0c48a;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Public Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  h1,h2,h3,.brand,.btn,.tab{font-family:"Archivo",system-ui,sans-serif}
+  a{color:var(--violet)}
+  button,[role="button"],select,input,textarea{font:inherit}
+  button,select,input:not([type="checkbox"]),textarea{ min-height:44px }
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+  /* Header */
+  header.top{background:var(--navy);color:#fff;position:sticky;top:0;z-index:50;box-shadow:0 2px 18px rgba(0,0,0,.25)}
+  .top-in{display:flex;align-items:center;gap:16px;padding:12px 0;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.04em;font-size:22px}
+  .brand .vmark{width:40px;height:40px;border-radius:11px;background:var(--grad);display:grid;place-items:center;font-size:22px;font-weight:900;color:#fff;flex:none}
+  .brand small{display:block;font-family:"Public Sans",sans-serif;font-weight:500;letter-spacing:0;font-size:11.5px;color:#c6cbf0;text-transform:none}
+  .top-contact{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .top-contact a{color:#fff;text-decoration:none;font-weight:600;font-size:14px;background:rgba(255,255,255,.12);padding:10px 14px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
+  nav.tabs{display:flex;gap:8px;overflow-x:auto;padding:0 0 12px;scrollbar-width:none}
+  nav.tabs::-webkit-scrollbar{display:none}
+  .tab{flex:none;border:1px solid rgba(255,255,255,.22);background:transparent;color:#dfe3ff;border-radius:999px;padding:10px 16px;font-weight:700;font-size:14.5px;cursor:pointer;min-height:44px}
+  .tab[aria-selected="true"]{background:#fff;color:#101736;border-color:#fff}
+  .tab:focus-visible,.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+
+  main{padding:28px 0 70px}
+  section.panel{display:none}
+  section.panel.active{display:block}
+
+  /* Hero */
+  .hero{background:var(--navy);color:#fff;border-radius:26px;padding:38px 34px;position:relative;overflow:hidden}
+  .hero h1{font-size:clamp(30px,5vw,52px);line-height:1.04;font-weight:900;margin:0 0 12px;max-width:640px}
+  .hero h1 .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:#c9cdf3;max-width:560px;margin:0 0 22px;font-size:17px}
+  .hero .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+  .waves{position:absolute;right:-30px;bottom:-14px;opacity:.5;pointer-events:none;z-index:0}
+  .hero > *:not(.waves){position:relative;z-index:1}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;cursor:pointer;border-radius:13px;padding:12px 20px;font-weight:800;font-size:15px;text-decoration:none;min-height:48px}
+  .btn-grad{background:var(--grad);color:#fff}
+  .btn-ghost{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}
+  .btn-light{background:#fff;color:#101736}
+  .btn-outline-w{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.45)}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+  .stat b{font-family:"Archivo",sans-serif;font-size:30px;font-weight:900;display:block;line-height:1}
+  .stat span{color:var(--muted);font-size:13.5px;font-weight:600}
+  .progress-block{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);margin-bottom:22px}
+  .progress-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .bar{height:14px;background:var(--surface2);border-radius:999px;overflow:hidden;margin-top:12px}
+  .bar > div{height:100%;width:0%;background:var(--grad);border-radius:999px;transition:width .5s ease}
+  .muted{color:var(--muted)}
+  .small{font-size:13.5px}
+
+  h2.sec{font-size:clamp(24px,3.4vw,34px);font-weight:900;margin:6px 0 6px;line-height:1.15}
+  .sec-sub{color:var(--muted);margin:0 0 22px;max-width:680px}
+  h3{font-size:19px;font-weight:800;margin:0 0 8px}
+
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+  .card .tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--surface2);color:var(--muted);margin-bottom:10px}
+  .card .tag.coral{background:#ffe9e5;color:#b33a28}
+  .card .tag.violet{background:#ece8ff;color:#4c33c4}
+  @media (prefers-color-scheme: dark){
+    .card .tag.coral{background:#3a1d18;color:#ffab9c}
+    .card .tag.violet{background:#241d4d;color:#c4b8ff}
+  }
+  .price{font-family:"Archivo",sans-serif;font-size:34px;font-weight:900;line-height:1}
+  .price small{font-size:14px;font-weight:600;color:var(--muted);font-family:"Public Sans",sans-serif}
+  ul.ticks{list-style:none;margin:12px 0 0;padding:0}
+  ul.ticks li{padding:6px 0 6px 26px;position:relative}
+  ul.ticks li::before{content:"";position:absolute;left:2px;top:13px;width:9px;height:9px;border-radius:3px;background:var(--grad)}
+
+  .empty{border:2px dashed var(--line);border-radius:var(--radius);padding:30px 24px;text-align:center;background:var(--surface)}
+  .empty .big{font-family:"Archivo",sans-serif;font-weight:800;font-size:19px;margin-bottom:6px}
+  .notice{background:var(--warn-bg);color:var(--warn-ink);border-radius:14px;padding:14px 16px;font-size:14.5px;margin:16px 0}
+
+  /* Forms */
+  form.add{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+  .frow{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  label.f{display:block;font-weight:700;font-size:14px;margin-bottom:12px}
+  label.f span{display:block;margin-bottom:6px}
+  input,select,textarea{width:100%;border:1.5px solid var(--line);border-radius:11px;padding:10px 12px;background:var(--surface);color:var(--ink)}
+  textarea{min-height:84px;resize:vertical}
+  .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;align-items:end}
+  .filters label{font-weight:700;font-size:13.5px}
+  .filters select{width:auto;min-width:170px;margin-top:4px}
+
+  .capsule-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .capsule{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+  .capsule .meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+  .pill{font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--surface2);color:var(--muted)}
+  .pill.lvl{background:var(--grad);color:#fff}
+
+  details.week{border:1px solid var(--line);border-radius:14px;background:var(--surface);margin-bottom:10px;overflow:hidden}
+  details.week summary{cursor:pointer;padding:14px 18px;font-weight:800;font-family:"Archivo",sans-serif;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none}
+  details.week summary::-webkit-details-marker{display:none}
+  details.week .inside{padding:0 18px 16px;color:var(--muted);font-size:14.5px}
+
+  .item-row{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px}
+  .item-row b{font-family:"Archivo",sans-serif}
+  .del{border:none;background:var(--surface2);color:var(--ink);border-radius:10px;padding:8px 12px;cursor:pointer;font-weight:700;min-height:40px;flex:none}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:step}
+  .step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+  .step .num{width:38px;height:38px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-family:"Archivo",sans-serif;font-weight:900;margin-bottom:12px}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);font-size:14px}
+  footer .cols{display:flex;gap:28px;flex-wrap:wrap;justify-content:space-between}
+  footer b{color:var(--ink);font-family:"Archivo",sans-serif}
+  .toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:22px;background:var(--navy);color:#fff;padding:13px 20px;border-radius:13px;font-weight:700;opacity:0;pointer-events:none;transition:.3s;z-index:99;max-width:92vw;text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  @media (max-width:900px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .grid3,.capsule-grid,.steps{grid-template-columns:1fr}
+    .grid2{grid-template-columns:1fr}
+    .frow{grid-template-columns:1fr}
+    .hero{padding:28px 22px}
+    .top-contact{margin-left:0}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;scroll-behavior:auto !important}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="top-in">
+      <div class="brand"><span class="vmark">V</span><span>VOCALEKS<small>Académie de chant — par Alexandre Guimond</small></span></div>
+      <div class="top-contact">
+        <a href="mailto:vocaleks@outlook.com">✉ vocaleks@outlook.com</a>
+        <a href="https://agmusique.github.io/vocaleks.html" target="_blank" rel="noopener">S'inscrire</a>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Sections de la plateforme">
+      <button class="tab" role="tab" aria-selected="true" data-tab="accueil">Accueil</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="capsules">Capsules</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="seances">Séances</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="retours">Retours vidéo</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="journal">Journal de pratique</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="parcours">Parcours &amp; formules</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ============ 1. ACCUEIL ============ -->
+  <section class="panel active" id="panel-accueil" role="tabpanel">
+    <div class="hero">
+      <h1>Trouve ta voix.<br /><span class="grad-text">Assume ta scène.</span></h1>
+      <p>Bienvenue sur la plateforme élèves VOCALEKS : tes capsules par niveau, tes séances de coaching, tes retours vidéo et ton journal de pratique, au même endroit.</p>
+      <div class="cta-row">
+        <button class="btn btn-light" data-goto="capsules">Voir les capsules</button>
+        <button class="btn btn-outline-w" data-goto="seances">Planifier une séance</button>
+      </div>
+      <svg class="waves" width="340" height="120" viewBox="0 0 340 120" fill="none" aria-hidden="true">
+        <g stroke="#fff" stroke-width="5" stroke-linecap="round">
+          <line x1="20" y1="45" x2="20" y2="75"/><line x1="45" y1="30" x2="45" y2="90"/><line x1="70" y1="15" x2="70" y2="105"/>
+          <line x1="95" y1="35" x2="95" y2="85"/><line x1="120" y1="50" x2="120" y2="70"/><line x1="145" y1="25" x2="145" y2="95"/>
+          <line x1="170" y1="10" x2="170" y2="110"/><line x1="195" y1="40" x2="195" y2="80"/><line x1="220" y1="55" x2="220" y2="65"/>
+          <line x1="245" y1="30" x2="245" y2="90"/><line x1="270" y1="18" x2="270" y2="102"/><line x1="295" y1="42" x2="295" y2="78"/>
+          <line x1="320" y1="52" x2="320" y2="68"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b id="stat-capsules">0</b><span>Capsules publiées</span></div>
+      <div class="stat"><b id="stat-seances">0</b><span>Séances planifiées</span></div>
+      <div class="stat"><b id="stat-pratique">0 min</b><span>Pratique journalisée</span></div>
+      <div class="stat"><b>3</b><span>Niveaux — Débutant à Avancé</span></div>
+    </div>
+
+    <div class="progress-block">
+      <div class="progress-head">
+        <h3 style="margin:0">Ta progression</h3>
+        <span class="muted small" id="progress-label">0 capsule terminée sur 0 publiée</span>
+      </div>
+      <div class="bar" role="progressbar" aria-label="Progression" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar"><div id="progress-fill"></div></div>
+      <p class="muted small" style="margin:12px 0 0">La progression démarre à zéro : les capsules sont en préparation et seront publiées niveau par niveau, semaine par semaine. Dès qu'une capsule est ajoutée au catalogue, tu peux la marquer comme terminée ici même, depuis la section Capsules.</p>
+    </div>
+
+    <div class="grid3">
+      <div class="card">
+        <span class="tag coral">Niveau 1</span>
+        <h3>Débutant</h3>
+        <p class="muted">8 semaines · 32 leçons. Les fondations : respiration, justesse, posture et premières chansons complètes.</p>
+        <button class="btn btn-ghost" data-goto="parcours">Voir le parcours</button>
+      </div>
+      <div class="card">
+        <span class="tag violet">Niveau 2</span>
+        <h3>Intermédiaire</h3>
+        <p class="muted">8 semaines · 32 leçons. Puissance, nuances, interprétation et aisance sur des répertoires plus exigeants.</p>
+        <button class="btn btn-ghost" data-goto="parcours">Voir le parcours</button>
+      </div>
+      <div class="card">
+        <span class="tag">Niveau 3 · Sur audition</span>
+        <h3>Avancé</h3>
+        <p class="muted">10 semaines. Travail d'artiste : scène, identité vocale, répertoire original et Mention d'excellence.</p>
+        <button class="btn btn-ghost" data-goto="parcours">Voir le parcours</button>
+      </div>
+    </div>
+
+    <div class="notice">📣 <strong>Les inscriptions sont ouvertes.</strong> Une question sur ton niveau ou sur les formules ? Écris à <a href="mailto:vocaleks@outlook.com">vocaleks@outlook.com</a> — ou passe par la <a href="https://agmusique.github.io/vocaleks.html" target="_blank" rel="noopener">page d'inscription</a>.</div>
+  </section>
+
+  <!-- ============ 2. CAPSULES ============ -->
+  <section class="panel" id="panel-capsules" role="tabpanel">
+    <h2 class="sec">Catalogue de capsules</h2>
+    <p class="sec-sub">Les capsules vidéo sont organisées par niveau et par semaine : 32 leçons pour le Débutant et l'Intermédiaire (8 semaines × 4 leçons), un parcours de 10 semaines pour l'Avancé.</p>
+
+    <div class="filters">
+      <label>Niveau<br />
+        <select id="filter-niveau">
+          <option value="tous">Tous les niveaux</option>
+          <option value="Débutant">Débutant</option>
+          <option value="Intermédiaire">Intermédiaire</option>
+          <option value="Avancé">Avancé</option>
+        </select>
+      </label>
+      <label>Semaine<br />
+        <select id="filter-semaine">
+          <option value="toutes">Toutes les semaines</option>
+        </select>
+      </label>
+    </div>
+
+    <div id="capsule-empty" class="empty">
+      <div class="big">Aucune capsule publiée pour le moment</div>
+      <p class="muted" style="max-width:520px;margin:0 auto 16px">Les capsules n'ont pas encore été tournées — le catalogue démarre donc vide, volontairement. La structure complète par niveau et par semaine est déjà en place ci-dessous, et chaque capsule s'ajoutera ici dès son tournage terminé.</p>
+      <button class="btn btn-grad" id="btn-scroll-add">Ajouter une première capsule</button>
+    </div>
+
+    <div class="capsule-grid" id="capsule-grid" style="margin-bottom:26px"></div>
+
+    <h3 style="margin:26px 0 12px">Structure par semaine</h3>
+    <div id="weeks-wrap"></div>
+
+    <h3 style="margin:30px 0 12px">Ajouter une capsule</h3>
+    <form class="add" id="form-capsule">
+      <div class="frow">
+        <label class="f"><span>Titre de la capsule *</span><input required id="cap-titre" placeholder="Ex. : le titre réel de la capsule tournée" /></label>
+        <label class="f"><span>Lien vidéo</span><input id="cap-lien" type="url" placeholder="https://… (YouTube, Vimeo…)" /></label>
+      </div>
+      <div class="frow">
+        <label class="f"><span>Niveau *</span>
+          <select id="cap-niveau">
+            <option>Débutant</option><option>Intermédiaire</option><option>Avancé</option>
+          </select>
+        </label>
+        <label class="f"><span>Semaine *</span><select id="cap-semaine"></select></label>
+      </div>
+      <div class="frow">
+        <label class="f"><span>Durée (minutes)</span><input id="cap-duree" type="number" min="1" max="180" placeholder="Ex. : 12" /></label>
+        <label class="f"><span>Objectif de la leçon</span><input id="cap-objectif" placeholder="Ce que l'élève travaille dans cette capsule" /></label>
+      </div>
+      <button class="btn btn-grad" type="submit">Ajouter au catalogue</button>
+      <p class="muted small" style="margin:12px 0 0">L'ajout est visible immédiatement pendant cette session. Pour la publication permanente, la capsule est ensuite intégrée au code du site dans le dépôt GitHub <strong>vocalekscoaching</strong>.</p>
+    </form>
+  </section>
+
+  <!-- ============ 3. SÉANCES ============ -->
+  <section class="panel" id="panel-seances" role="tabpanel">
+    <h2 class="sec">Planification des séances</h2>
+    <p class="sec-sub">Trois formats de rencontre avec Alexandre : le live hebdomadaire de groupe, le coaching privé en ligne et les ateliers. Planifie ta prochaine séance ci-dessous.</p>
+
+    <div class="grid3" style="margin-bottom:24px">
+      <div class="card">
+        <span class="tag coral">Chaque semaine</span>
+        <h3>Live hebdomadaire</h3>
+        <p class="muted">Séance de groupe en direct : questions, démonstrations et travail sur les capsules de la semaine. Inclus avec les formules Académie et Coaching+.</p>
+      </div>
+      <div class="card">
+        <span class="tag violet">60 minutes · en ligne</span>
+        <h3>Coaching privé</h3>
+        <p class="muted">Un à un, centré sur ta voix et tes chansons.</p>
+        <ul class="ticks">
+          <li>Débutant — <strong>23 $</strong></li>
+          <li>Intermédiaire — <strong>33 $</strong></li>
+          <li>Avancé — <strong>44 $</strong></li>
+        </ul>
+        <p class="muted small" style="margin-top:10px">Cours privé de 60 min, tous niveaux : <strong>29 $</strong>.</p>
+      </div>
+      <div class="card">
+        <span class="tag">60 minutes · en ligne</span>
+        <h3>Sessions par niveau</h3>
+        <p class="muted">Sessions de travail structurées selon ton niveau.</p>
+        <ul class="ticks">
+          <li>Débutant — <strong>36 $</strong></li>
+          <li>Intermédiaire — <strong>44 $</strong></li>
+          <li>Avancé — <strong>52 $</strong></li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="margin-bottom:12px">Mes séances planifiées</h3>
+    <div id="seance-empty" class="empty" style="margin-bottom:22px">
+      <div class="big">Aucune séance planifiée</div>
+      <p class="muted" style="margin:0">Utilise le formulaire ci-dessous pour réserver ton prochain live, coaching privé ou atelier.</p>
+    </div>
+    <div id="seance-list"></div>
+
+    <h3 style="margin:26px 0 12px">Planifier une séance</h3>
+    <form class="add" id="form-seance">
+      <div class="frow">
+        <label class="f"><span>Type de séance *</span>
+          <select id="sea-type">
+            <option>Live hebdomadaire</option>
+            <option>Coaching privé (60 min)</option>
+            <option>Session par niveau (60 min)</option>
+            <option>Atelier</option>
+          </select>
+        </label>
+        <label class="f"><span>Niveau</span>
+          <select id="sea-niveau">
+            <option>Débutant</option><option>Intermédiaire</option><option>Avancé</option>
+          </select>
+        </label>
+      </div>
+      <div class="frow">
+        <label class="f"><span>Date *</span><input required type="date" id="sea-date" /></label>
+        <label class="f"><span>Heure *</span><input required type="time" id="sea-heure" /></label>
+      </div>
+      <label class="f"><span>Note pour Alexandre (chanson à travailler, objectif…)</span>
+        <textarea id="sea-note" placeholder="Ex. : travailler le refrain de ma chanson en préparation"></textarea>
+      </label>
+      <button class="btn btn-grad" type="submit">Ajouter à mon horaire</button>
+      <p class="muted small" style="margin:12px 0 0">La séance apparaît dans ton horaire pour cette session. Pour la confirmer officiellement, écris à <a href="mailto:vocaleks@outlook.com">vocaleks@outlook.com</a> avec la date choisie.</p>
+    </form>
+  </section>
+
+  <!-- ============ 4. RETOURS VIDÉO ============ -->
+  <section class="panel" id="panel-retours" role="tabpanel">
+    <h2 class="sec">Retours vidéo</h2>
+    <p class="sec-sub">Le cœur du coaching VOCALEKS : tu filmes ta pratique ou ta chanson, Alexandre l'écoute et te renvoie un retour vidéo personnalisé sous 72 heures.</p>
+
+    <div class="steps" style="margin-bottom:26px">
+      <div class="step"><div class="num">1</div><h3>Tu filmes</h3><p class="muted">Enregistre ta pratique ou ta chanson avec ton téléphone — une prise simple suffit, sans montage.</p></div>
+      <div class="step"><div class="num">2</div><h3>Tu envoies</h3><p class="muted">Dépose ta demande ci-dessous avec le lien de ta vidéo et ce que tu veux faire vérifier.</p></div>
+      <div class="step"><div class="num">3</div><h3>Tu reçois ton retour</h3><p class="muted">Alexandre te répond en vidéo sous 72 h : ce qui fonctionne, quoi corriger et le prochain exercice à pratiquer.</p></div>
+    </div>
+
+    <h3 style="margin-bottom:12px">Mes demandes de retour</h3>
+    <div id="retour-empty" class="empty" style="margin-bottom:22px">
+      <div class="big">Aucun retour demandé pour le moment</div>
+      <p class="muted" style="margin:0">Quand tu auras filmé ta première pratique, envoie-la ici pour recevoir ton retour vidéo personnalisé.</p>
+    </div>
+    <div id="retour-list"></div>
+
+    <h3 style="margin:26px 0 12px">Demander un retour vidéo</h3>
+    <form class="add" id="form-retour">
+      <div class="frow">
+        <label class="f"><span>Titre de la vidéo *</span><input required id="ret-titre" placeholder="Ex. : Ma pratique de la semaine 2" /></label>
+        <label class="f"><span>Lien de ta vidéo *</span><input required type="url" id="ret-lien" placeholder="https://… (lien de partage)" /></label>
+      </div>
+      <div class="frow">
+        <label class="f"><span>Niveau</span>
+          <select id="ret-niveau"><option>Débutant</option><option>Intermédiaire</option><option>Avancé</option></select>
+        </label>
+        <label class="f"><span>Ce que tu veux faire vérifier</span><input id="ret-focus" placeholder="Ex. : la justesse du refrain" /></label>
+      </div>
+      <button class="btn btn-grad" type="submit">Envoyer la demande</button>
+      <p class="muted small" style="margin:12px 0 0">La demande s'affiche ici pour cette session. Pour l'envoi officiel, transmets aussi ton lien à <a href="mailto:vocaleks@outlook.com">vocaleks@outlook.com</a> — le retour arrive sous 72 h. La formule Coaching+ inclut un coaching de 15 min par mois en plus de l'accès complet.</p>
+    </form>
+  </section>
+
+  <!-- ============ 5. JOURNAL ============ -->
+  <section class="panel" id="panel-journal" role="tabpanel">
+    <h2 class="sec">Journal de pratique</h2>
+    <p class="sec-sub">Note chaque pratique : la régularité compte plus que la durée. Ton journal t'aide à voir ton progrès semaine après semaine.</p>
+
+    <div class="stats" style="grid-template-columns:repeat(3,1fr)">
+      <div class="stat"><b id="j-total">0 min</b><span>Pratique totale</span></div>
+      <div class="stat"><b id="j-count">0</b><span>Entrées au journal</span></div>
+      <div class="stat"><b id="j-last">—</b><span>Dernière pratique</span></div>
+    </div>
+
+    <div id="journal-empty" class="empty" style="margin-bottom:22px">
+      <div class="big">Ton journal est vide</div>
+      <p class="muted" style="margin:0">Ajoute ta première pratique ci-dessous — même 10 minutes comptent.</p>
+    </div>
+    <div id="journal-list"></div>
+
+    <h3 style="margin:26px 0 12px">Ajouter une pratique</h3>
+    <form class="add" id="form-journal">
+      <div class="frow">
+        <label class="f"><span>Date *</span><input required type="date" id="jou-date" /></label>
+        <label class="f"><span>Durée (minutes) *</span><input required type="number" min="1" max="600" id="jou-duree" placeholder="Ex. : 25" /></label>
+      </div>
+      <div class="frow">
+        <label class="f"><span>Focus de la pratique *</span><input required id="jou-focus" placeholder="Ex. : respiration et vocalises" /></label>
+        <label class="f"><span>Niveau</span>
+          <select id="jou-niveau"><option>Débutant</option><option>Intermédiaire</option><option>Avancé</option></select>
+        </label>
+      </div>
+      <label class="f"><span>Notes (sensations, difficultés, progrès…)</span>
+        <textarea id="jou-notes" placeholder="Ce que tu retiens de cette pratique"></textarea>
+      </label>
+      <button class="btn btn-grad" type="submit">Ajouter au journal</button>
+      <p class="muted small" style="margin:12px 0 0">Les entrées sont conservées pendant cette session de navigation.</p>
+    </form>
+  </section>
+
+  <!-- ============ 6. PARCOURS & FORMULES ============ -->
+  <section class="panel" id="panel-parcours" role="tabpanel">
+    <h2 class="sec">Ton parcours élève</h2>
+    <p class="sec-sub">Trois niveaux progressifs, du premier souffle à la scène — avec, au sommet, la Mention d'excellence VOCALEKS.</p>
+
+    <div class="grid3" style="margin-bottom:26px">
+      <div class="card">
+        <span class="tag coral">Niveau 1 · 8 semaines</span>
+        <h3>Débutant — 32 leçons</h3>
+        <p class="muted">Pour partir du bon pied, même sans aucune expérience.</p>
+        <ul class="ticks">
+          <li>Respiration et posture</li>
+          <li>Justesse et oreille</li>
+          <li>Échauffements et vocalises de base</li>
+          <li>Premières chansons complètes</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag violet">Niveau 2 · 8 semaines</span>
+        <h3>Intermédiaire — 32 leçons</h3>
+        <p class="muted">Pour voix déjà à l'aise qui veulent gagner en puissance et en expression.</p>
+        <ul class="ticks">
+          <li>Puissance et projection sans forcer</li>
+          <li>Nuances, vibrato et registres</li>
+          <li>Interprétation et émotions</li>
+          <li>Répertoire plus exigeant</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag">Niveau 3 · 10 semaines · Sur audition</span>
+        <h3>Avancé — Scène et artiste</h3>
+        <p class="muted">Admission sur audition, pour les voix prêtes à travailler comme des artistes.</p>
+        <ul class="ticks">
+          <li>Identité et signature vocale</li>
+          <li>Travail de scène et présence</li>
+          <li>Répertoire original</li>
+          <li>Préparation de spectacle</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:26px;border:2px solid transparent;background:linear-gradient(var(--surface),var(--surface)) padding-box, var(--grad) border-box">
+      <span class="tag coral">Certificat</span>
+      <h3>Mention d'excellence VOCALEKS</h3>
+      <p class="muted" style="margin:0">À la fin du parcours Avancé, les élèves qui atteignent le niveau d'excellence visé — technique, interprétation et présence scénique — reçoivent le certificat de mention VOCALEKS, signé par Alexandre Guimond.</p>
+    </div>
+
+    <h3 style="margin-bottom:14px">Les formules</h3>
+    <div class="grid3" style="margin-bottom:16px">
+      <div class="card">
+        <span class="tag">Capsules vidéo</span>
+        <div class="price">52 $ <small>/ mois</small></div>
+        <p class="muted">Accès complet aux capsules vidéo de ton niveau, à ton rythme, de chez toi.</p>
+        <ul class="ticks">
+          <li>Toutes les capsules de ton niveau</li>
+          <li>Nouvelles capsules à leur sortie</li>
+          <li>Accès en tout temps</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag violet">La plus complète des mensuelles</span>
+        <div class="price">59 $ <small>/ mois</small></div>
+        <p class="muted"><strong>Formule Académie</strong> — les capsules, plus l'encadrement de groupe.</p>
+        <ul class="ticks">
+          <li>Tout l'accès capsules vidéo</li>
+          <li>Live hebdomadaire de groupe</li>
+          <li>Communauté d'élèves VOCALEKS</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag coral">Avec coaching individuel</span>
+        <div class="price">119 $ <small>/ mois</small></div>
+        <p class="muted"><strong>Formule Coaching+</strong> — l'accès complet, plus un suivi individuel chaque mois.</p>
+        <ul class="ticks">
+          <li>Tout l'accès complet aux capsules</li>
+          <li>Live hebdomadaire de groupe</li>
+          <li>Coaching de 15 min par mois inclus</li>
+          <li>Retours vidéo personnalisés</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid2" style="margin-bottom:26px">
+      <div class="card">
+        <span class="tag coral">Offre de lancement</span>
+        <h3>Cohorte fondatrice — 39 $ / mois à vie</h3>
+        <p class="muted" style="margin:0">Les élèves de la toute première cohorte gardent leur tarif de <strong>39 $ par mois à vie</strong>. Places limitées — écris à <a href="mailto:vocaleks@outlook.com">vocaleks@outlook.com</a> pour réserver la tienne.</p>
+      </div>
+      <div class="card">
+        <span class="tag">À la carte</span>
+        <h3>Cours privé — 29 $ / 60 min</h3>
+        <p class="muted" style="margin:0">Un cours privé en ligne de 60 minutes avec Alexandre, sans engagement mensuel. Tarifs de coaching privé par niveau : Débutant 23 $, Intermédiaire 33 $, Avancé 44 $.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Prêt à commencer ?</h3>
+      <p class="muted">Inscription et questions : <a href="mailto:vocaleks@outlook.com"><strong>vocaleks@outlook.com</strong></a> — ou directement sur la <a href="https://agmusique.github.io/vocaleks.html" target="_blank" rel="noopener">page d'inscription VOCALEKS</a>. Alexandre te répondra pour confirmer ton niveau de départ.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:14px">
+        <a class="btn btn-grad" href="mailto:vocaleks@outlook.com?subject=Inscription%20VOCALEKS">Écrire à VOCALEKS</a>
+        <a class="btn btn-ghost" href="https://agmusique.github.io/vocaleks.html" target="_blank" rel="noopener">Page d'inscription</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap cols">
+    <div>
+      <b>VOCALEKS — Académie de chant</b><br />
+      Par Alexandre Guimond · « Trouve ta voix. Assume ta scène. »<br />
+      Contact : <a href="mailto:vocaleks@outlook.com">vocaleks@outlook.com</a>
+    </div>
+    <div>
+      <b>Hébergement</b><br />
+      Version publique et statique de la plateforme élèves,<br />
+      prête pour GitHub Pages — dépôt <strong>vocalekscoaching</strong>.
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(s){ return document.querySelector(s); };
+  var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+  /* ---------- Navigation par onglets ---------- */
+  var tabs = $$(".tab");
+  function goTo(name){
+    tabs.forEach(function(t){ t.setAttribute("aria-selected", t.getAttribute("data-tab")===name ? "true":"false"); });
+    $$("section.panel").forEach(function(p){ p.classList.toggle("active", p.id==="panel-"+name); });
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+  tabs.forEach(function(t){ t.addEventListener("click", function(){ goTo(t.getAttribute("data-tab")); }); });
+  $$("[data-goto]").forEach(function(b){ b.addEventListener("click", function(){ goTo(b.getAttribute("data-goto")); }); });
+
+  function toast(msg){
+    var el = $("#toast"); el.textContent = msg; el.classList.add("show");
+    setTimeout(function(){ el.classList.remove("show"); }, 3200);
+  }
+  function esc(s){ return String(s||"").replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function fmtDate(iso){
+    if(!iso) return "—";
+    var d = new Date(iso+"T12:00:00");
+    return d.toLocaleDateString("fr-CA",{weekday:"short", day:"numeric", month:"short", year:"numeric"});
+  }
+
+  /* ---------- Semaines ---------- */
+  var LEVELS = { "Débutant":8, "Intermédiaire":8, "Avancé":10 };
+  function fillWeekSelect(sel, niveau){
+    sel.innerHTML = "";
+    var n = LEVELS[niveau] || 10;
+    for(var i=1;i<=n;i++){ var o=document.createElement("option"); o.value=i; o.textContent="Semaine "+i; sel.appendChild(o); }
+  }
+  var filterSemaine = $("#filter-semaine");
+  for(var w=1; w<=10; w++){ var fo=document.createElement("option"); fo.value=w; fo.textContent="Semaine "+w; filterSemaine.appendChild(fo); }
+  fillWeekSelect($("#cap-semaine"), "Débutant");
+  $("#cap-niveau").addEventListener("change", function(){ fillWeekSelect($("#cap-semaine"), this.value); });
+
+  /* ---------- État (en mémoire, pour la session) ---------- */
+  var capsules = [];   /* démarre vide : les capsules ne sont pas encore tournées */
+  var doneIds = {};
+  var seances = [];
+  var retours = [];
+  var journal = [];
+  var nextId = 1;
+
+  /* ---------- Structure par semaine ---------- */
+  function renderWeeks(){
+    var wrap = $("#weeks-wrap"); wrap.innerHTML = "";
+    Object.keys(LEVELS).forEach(function(niveau){
+      var title = document.createElement("h4");
+      title.textContent = niveau + " — " + LEVELS[niveau] + " semaines" + (niveau==="Avancé" ? " (sur audition)" : " · 32 leçons prévues");
+      title.style.cssText = "font-family:Archivo,sans-serif;font-size:16px;margin:18px 0 10px";
+      wrap.appendChild(title);
+      for(var i=1;i<=LEVELS[niveau];i++){
+        (function(semaine){
+          var inWeek = capsules.filter(function(c){ return c.niveau===niveau && c.semaine===semaine; });
+          var d = document.createElement("details"); d.className = "week";
+          var count = inWeek.length ? inWeek.length + " capsule" + (inWeek.length>1?"s":"") : "Aucune capsule";
+          d.innerHTML = "<summary><span>Semaine " + semaine + "</span><span class='pill'>" + count + "</span></summary>" +
+            "<div class='inside'>" + (inWeek.length
+              ? inWeek.map(function(c){ return "• " + esc(c.titre) + (c.duree ? " (" + esc(c.duree) + " min)" : ""); }).join("<br />")
+              : "Les capsules de cette semaine seront publiées ici dès leur tournage terminé.") + "</div>";
+          wrap.appendChild(d);
+        })(i);
+      }
+    });
+  }
+
+  /* ---------- Capsules ---------- */
+  function renderCapsules(){
+    var niveau = $("#filter-niveau").value;
+    var semaine = $("#filter-semaine").value;
+    var list = capsules.filter(function(c){
+      return (niveau==="tous" || c.niveau===niveau) && (semaine==="toutes" || String(c.semaine)===String(semaine));
+    });
+    var grid = $("#capsule-grid"); grid.innerHTML = "";
+    $("#capsule-empty").style.display = capsules.length ? "none" : "block";
+    if(capsules.length && !list.length){
+      grid.innerHTML = "<div class='empty' style='grid-column:1/-1'><div class='big'>Aucune capsule pour ce filtre</div><p class='muted' style='margin:0'>Essaie un autre niveau ou une autre semaine.</p></div>";
+    }
+    list.forEach(function(c){
+      var card = document.createElement("div"); card.className = "capsule";
+      var done = !!doneIds[c.id];
+      card.innerHTML =
+        "<div class='meta'><span class='pill lvl'>" + esc(c.niveau) + "</span><span class='pill'>Semaine " + c.semaine + "</span>" +
+        (c.duree ? "<span class='pill'>" + esc(c.duree) + " min</span>" : "") + "</div>" +
+        "<h3>" + esc(c.titre) + "</h3>" +
+        (c.objectif ? "<p class='muted'>" + esc(c.objectif) + "</p>" : "") +
+        "<div style='display:flex;gap:8px;flex-wrap:wrap;margin-top:12px'>" +
+          (c.lien ? "<a class='btn btn-grad' style='min-height:44px;padding:9px 16px' target='_blank' rel='noopener' href='" + esc(c.lien) + "'>Regarder</a>" : "") +
+          "<button class='btn " + (done ? "btn-grad" : "btn-ghost") + "' style='min-height:44px;padding:9px 16px' data-done='" + c.id + "'>" + (done ? "✓ Terminée" : "Marquer terminée") + "</button>" +
+        "</div>";
+      grid.appendChild(card);
+    });
+    grid.querySelectorAll("[data-done]").forEach(function(b){
+      b.addEventListener("click", function(){
+        var id = b.getAttribute("data-done");
+        doneIds[id] = !doneIds[id];
+        renderCapsules(); renderProgress();
+      });
+    });
+    renderWeeks();
+    $("#stat-capsules").textContent = capsules.length;
+  }
+  function renderProgress(){
+    var total = capsules.length;
+    var done = Object.keys(doneIds).filter(function(k){ return doneIds[k]; }).length;
+    var pct = total ? Math.round(done/total*100) : 0;
+    $("#progress-fill").style.width = pct + "%";
+    $("#progress-bar").setAttribute("aria-valuenow", pct);
+    $("#progress-label").textContent = done + " capsule" + (done>1?"s":"") + " terminée" + (done>1?"s":"") + " sur " + total + " publiée" + (total>1?"s":"") + (total ? " — " + pct + " %" : "");
+  }
+  $("#filter-niveau").addEventListener("change", renderCapsules);
+  $("#filter-semaine").addEventListener("change", renderCapsules);
+  $("#btn-scroll-add").addEventListener("click", function(){
+    $("#form-capsule").scrollIntoView({behavior:"smooth", block:"center"});
+    $("#cap-titre").focus();
+  });
+  $("#form-capsule").addEventListener("submit", function(e){
+    e.preventDefault();
+    var titre = $("#cap-titre").value.trim();
+    if(!titre){ toast("Donne un titre à la capsule."); return; }
+    capsules.push({
+      id: nextId++, titre: titre,
+      niveau: $("#cap-niveau").value,
+      semaine: parseInt($("#cap-semaine").value,10),
+      duree: $("#cap-duree").value,
+      objectif: $("#cap-objectif").value.trim(),
+      lien: $("#cap-lien").value.trim()
+    });
+    this.reset(); fillWeekSelect($("#cap-semaine"), $("#cap-niveau").value);
+    renderCapsules(); renderProgress();
+    toast("Capsule ajoutée au catalogue ✔");
+  });
+
+  /* ---------- Séances ---------- */
+  function renderSeances(){
+    $("#seance-empty").style.display = seances.length ? "none" : "block";
+    $("#stat-seances").textContent = seances.length;
+    var list = $("#seance-list"); list.innerHTML = "";
+    seances.slice().sort(function(a,b){ return (a.date+a.heure) < (b.date+b.heure) ? -1 : 1; }).forEach(function(s){
+      var row = document.createElement("div"); row.className = "item-row";
+      row.innerHTML = "<div><b>" + esc(s.type) + "</b> — " + esc(s.niveau) + "<br /><span class='muted'>" +
+        fmtDate(s.date) + " · " + esc(s.heure) + (s.note ? "<br />" + esc(s.note) : "") + "</span></div>" +
+        "<button class='del' data-del-seance='" + s.id + "'>Retirer</button>";
+      list.appendChild(row);
+    });
+    list.querySelectorAll("[data-del-seance]").forEach(function(b){
+      b.addEventListener("click", function(){
+        var id = b.getAttribute("data-del-seance");
+        seances = seances.filter(function(s){ return String(s.id)!==String(id); });
+        renderSeances();
+      });
+    });
+  }
+  $("#form-seance").addEventListener("submit", function(e){
+    e.preventDefault();
+    seances.push({ id: nextId++, type: $("#sea-type").value, niveau: $("#sea-niveau").value,
+      date: $("#sea-date").value, heure: $("#sea-heure").value, note: $("#sea-note").value.trim() });
+    this.reset(); renderSeances();
+    toast("Séance ajoutée à ton horaire ✔ Pense à la confirmer par courriel.");
+  });
+
+  /* ---------- Retours vidéo ---------- */
+  function renderRetours(){
+    $("#retour-empty").style.display = retours.length ? "none" : "block";
+    var list = $("#retour-list"); list.innerHTML = "";
+    retours.forEach(function(r){
+      var row = document.createElement("div"); row.className = "item-row";
+      row.innerHTML = "<div><b>" + esc(r.titre) + "</b> — " + esc(r.niveau) + "<br /><span class='muted'>" +
+        (r.focus ? "À vérifier : " + esc(r.focus) + "<br />" : "") +
+        "<a href='" + esc(r.lien) + "' target='_blank' rel='noopener'>Voir ma vidéo</a> · Statut : en attente du retour d'Alexandre (sous 72 h)</span></div>" +
+        "<button class='del' data-del-retour='" + r.id + "'>Retirer</button>";
+      list.appendChild(row);
+    });
+    list.querySelectorAll("[data-del-retour]").forEach(function(b){
+      b.addEventListener("click", function(){
+        var id = b.getAttribute("data-del-retour");
+        retours = retours.filter(function(r){ return String(r.id)!==String(id); });
+        renderRetours();
+      });
+    });
+  }
+  $("#form-retour").addEventListener("submit", function(e){
+    e.preventDefault();
+    retours.push({ id: nextId++, titre: $("#ret-titre").value.trim(), lien: $("#ret-lien").value.trim(),
+      niveau: $("#ret-niveau").value, focus: $("#ret-focus").value.trim() });
+    this.reset(); renderRetours();
+    toast("Demande de retour enregistrée ✔ Envoie aussi ton lien par courriel pour l'officialiser.");
+  });
+
+  /* ---------- Journal ---------- */
+  function renderJournal(){
+    $("#journal-empty").style.display = journal.length ? "none" : "block";
+    var total = journal.reduce(function(a,j){ return a + (parseInt(j.duree,10)||0); }, 0);
+    $("#j-total").textContent = total + " min";
+    $("#j-count").textContent = journal.length;
+    $("#stat-pratique").textContent = total + " min";
+    var sorted = journal.slice().sort(function(a,b){ return a.date < b.date ? 1 : -1; });
+    $("#j-last").textContent = sorted.length ? fmtDate(sorted[0].date) : "—";
+    var list = $("#journal-list"); list.innerHTML = "";
+    sorted.forEach(function(j){
+      var row = document.createElement("div"); row.className = "item-row";
+      row.innerHTML = "<div><b>" + esc(j.focus) + "</b> — " + esc(j.duree) + " min · " + esc(j.niveau) + "<br /><span class='muted'>" +
+        fmtDate(j.date) + (j.notes ? "<br />" + esc(j.notes) : "") + "</span></div>" +
+        "<button class='del' data-del-journal='" + j.id + "'>Retirer</button>";
+      list.appendChild(row);
+    });
+    list.querySelectorAll("[data-del-journal]").forEach(function(b){
+      b.addEventListener("click", function(){
+        var id = b.getAttribute("data-del-journal");
+        journal = journal.filter(function(j){ return String(j.id)!==String(id); });
+        renderJournal();
+      });
+    });
+  }
+  var today = new Date().toISOString().slice(0,10);
+  $("#jou-date").value = today; $("#sea-date").value = today;
+  $("#form-journal").addEventListener("submit", function(e){
+    e.preventDefault();
+    journal.push({ id: nextId++, date: $("#jou-date").value, duree: $("#jou-duree").value,
+      focus: $("#jou-focus").value.trim(), niveau: $("#jou-niveau").value, notes: $("#jou-notes").value.trim() });
+    this.reset(); $("#jou-date").value = today; renderJournal();
+    toast("Pratique ajoutée à ton journal ✔ Beau travail !");
+  });
+
+  /* ---------- Rendu initial ---------- */
+  renderCapsules(); renderProgress(); renderSeances(); renderRetours(); renderJournal();
+})();
+</script>
+</body>
+</html>
