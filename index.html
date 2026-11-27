@@ -68,6 +68,14 @@
   .pill.sent{background:#fff1d6;color:#8a5a00}
   .pill.used{background:#e0f4ec;color:#0d6e4f}
   @media (prefers-color-scheme: dark){ .pill.sent{background:#3a2c07;color:#ffd98a} .pill.used{background:#0f2e23;color:#8fe3c0} }
+  .pill.paid{background:#e0f4ec;color:#0d6e4f}
+  .pill.unpaid{background:#fff1d6;color:#8a5a00}
+  @media (prefers-color-scheme: dark){ .pill.paid{background:#0f2e23;color:#8fe3c0} .pill.unpaid{background:#3a2c07;color:#ffd98a} }
+  /* Contenu exclusif verrouillé (élève connecté, paiement en attente) */
+  .lock-notice{border:2px dashed var(--line);border-radius:var(--radius);padding:38px 24px;text-align:center;background:var(--surface);box-shadow:var(--shadow)}
+  .lock-notice .big{font-family:"Archivo",sans-serif;font-weight:900;font-size:clamp(20px,3.4vw,27px);margin-bottom:8px;line-height:1.2}
+  .lock-notice p{color:var(--muted);max-width:540px;margin:0 auto}
+  section.panel.locked > *:not(.lock-notice){display:none !important}
   nav.tabs{display:flex;gap:8px;overflow-x:auto;padding:0 0 12px;scrollbar-width:none}
   nav.tabs::-webkit-scrollbar{display:none}
   .tab{flex:none;border:1px solid rgba(255,255,255,.22);background:transparent;color:#dfe3ff;border-radius:999px;padding:10px 16px;font-weight:700;font-size:14.5px;cursor:pointer;min-height:44px}
@@ -195,7 +203,7 @@
       <button class="tab" role="tab" aria-selected="false" data-tab="retours">Retours vidéo</button>
       <button class="tab" role="tab" aria-selected="false" data-tab="journal">Journal de pratique</button>
       <button class="tab" role="tab" aria-selected="false" data-tab="parcours">Parcours &amp; formules</button>
-      <button class="tab" role="tab" aria-selected="false" data-tab="codes">Codes d'accès</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="codes">Élèves &amp; accès</button>
     </nav>
   </div>
 </header>
@@ -226,6 +234,7 @@
       <span class="tag coral" style="display:inline-block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:#ffe9e5;color:#b33a28;margin-bottom:10px">Zone étudiant · Connecté</span>
       <h3 id="student-welcome">Bonjour !</h3>
       <p class="muted" style="margin:0" id="student-meta">Bienvenue dans ton espace personnel VOCALEKS.</p>
+      <p class="notice" id="student-lock-note" hidden style="margin:14px 0 0">🔒 <strong>Contenu exclusif — débloqué après paiement.</strong> Tes capsules, tes retours vidéo et tes séances de coaching se débloqueront dès qu'Alexandre confirmera la réception de ton paiement Interac.</p>
       <div class="student-links">
         <button class="btn btn-grad" data-goto="capsules">Mes capsules</button>
         <button class="btn btn-ghost" data-goto="seances">Mes séances planifiées</button>
@@ -278,6 +287,11 @@
 
   <!-- ============ 2. CAPSULES ============ -->
   <section class="panel" id="panel-capsules" role="tabpanel">
+    <div class="lock-notice" hidden>
+      <div style="font-size:34px;margin-bottom:8px" aria-hidden="true">🔒</div>
+      <div class="big">Contenu exclusif — débloqué après paiement</div>
+      <p>Le catalogue des capsules fait partie du contenu exclusif VOCALEKS. Dès qu'Alexandre confirme la réception de ton paiement Interac, le catalogue se débloque ici même, dans ta Zone étudiant.</p>
+    </div>
     <h2 class="sec">Catalogue de capsules</h2>
     <p class="sec-sub">Les capsules vidéo sont organisées par niveau et par semaine : 32 leçons pour le Débutant et l'Intermédiaire (8 semaines × 4 leçons), un parcours de 10 semaines pour l'Avancé.</p>
 
@@ -333,6 +347,11 @@
 
   <!-- ============ 3. SÉANCES ============ -->
   <section class="panel" id="panel-seances" role="tabpanel">
+    <div class="lock-notice" hidden>
+      <div style="font-size:34px;margin-bottom:8px" aria-hidden="true">🔒</div>
+      <div class="big">Contenu exclusif — débloqué après paiement</div>
+      <p>Les séances de coaching font partie du contenu exclusif VOCALEKS. Dès qu'Alexandre confirme la réception de ton paiement Interac, la planification des séances se débloque ici même, dans ta Zone étudiant.</p>
+    </div>
     <h2 class="sec">Planification des séances</h2>
     <p class="sec-sub">Trois formats de rencontre avec Alexandre : le live hebdomadaire de groupe, le coaching privé en ligne et les ateliers. Planifie ta prochaine séance ci-dessous.</p>
 
@@ -403,6 +422,11 @@
 
   <!-- ============ 4. RETOURS VIDÉO ============ -->
   <section class="panel" id="panel-retours" role="tabpanel">
+    <div class="lock-notice" hidden>
+      <div style="font-size:34px;margin-bottom:8px" aria-hidden="true">🔒</div>
+      <div class="big">Contenu exclusif — débloqué après paiement</div>
+      <p>Les retours vidéo font partie du contenu exclusif VOCALEKS. Dès qu'Alexandre confirme la réception de ton paiement Interac, les retours vidéo se débloquent ici même, dans ta Zone étudiant.</p>
+    </div>
     <h2 class="sec">Retours vidéo</h2>
     <p class="sec-sub">Le cœur du coaching VOCALEKS : tu filmes ta pratique ou ta chanson, Alexandre l'écoute et te renvoie un retour vidéo personnalisé sous 72 heures.</p>
 
@@ -578,35 +602,17 @@
     </div>
   </section>
 
-  <!-- ============ 7. CODES D'ACCÈS (CÔTÉ COACH) ============ -->
+  <!-- ============ 7. ÉLÈVES ET CODES D'ACCÈS (CÔTÉ COACH) ============ -->
   <section class="panel" id="panel-codes" role="tabpanel">
-    <h2 class="sec">Codes d'accès — côté coach</h2>
-    <p class="sec-sub">Les élèves font d'abord une demande d'inscription à la Zone étudiant. Après vérification du paiement Interac reçu, approuve la demande ici : un code d'accès unique est généré automatiquement, prêt à copier et à envoyer à l'élève par courriel. L'élève active ensuite son accès avec ce code.</p>
+    <h2 class="sec">Élèves et codes d'accès — côté coach</h2>
+    <p class="sec-sub">Chaque inscription à la Zone étudiant génère immédiatement un code d'accès unique, sans approbation : l'élève active son accès tout de suite, mais son contenu exclusif (capsules, retours vidéo, séances de coaching) reste verrouillé. Après avoir vérifié le paiement Interac reçu, clique sur « Marquer payé » pour cet élève : tout son contenu exclusif se débloque.</p>
 
-    <h3 style="margin-bottom:12px">Demandes en attente d'approbation</h3>
-    <div id="demande-empty" class="empty" style="margin-bottom:22px">
-      <div class="big">Aucune demande en attente</div>
-      <p class="muted" style="margin:0">Les nouvelles demandes d'inscription à la Zone étudiant apparaîtront ici. Approuve une demande seulement après avoir reçu et vérifié le paiement Interac de l'élève.</p>
+    <h3 style="margin-bottom:12px">Élèves inscrits</h3>
+    <div id="student-empty" class="empty" style="margin-bottom:22px">
+      <div class="big">Aucun élève inscrit pour le moment</div>
+      <p class="muted" style="margin:0">Les élèves qui s'inscrivent à la Zone étudiant apparaîtront ici avec leur code d'accès, le statut de leur code (envoyé ou activé) et leur statut de paiement.</p>
     </div>
-    <div id="demande-list" style="margin-bottom:26px"></div>
-
-    <div id="last-code-box" class="card" hidden style="margin-bottom:26px">
-      <span class="tag coral">Code généré — à envoyer à l'élève</span>
-      <h3 id="last-code-title">Code d'accès</h3>
-      <div class="code-box"><span class="code-big" id="last-code-value">VOCALEKS-XXXXXX</span></div>
-      <p class="muted" id="last-code-meta" style="margin:0 0 14px"></p>
-      <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <button class="btn btn-grad" type="button" id="btn-copy-last">Copier le code</button>
-        <a class="btn btn-ghost" id="btn-mail-last" href="#">Envoyer par courriel à l'élève</a>
-      </div>
-    </div>
-
-    <h3 style="margin:26px 0 12px">Codes émis</h3>
-    <div id="code-empty" class="empty" style="margin-bottom:22px">
-      <div class="big">Aucun code émis pour le moment</div>
-      <p class="muted" style="margin:0">Les codes générés lors de l'approbation des demandes s'afficheront ici, avec leur statut : envoyé ou activé par l'élève.</p>
-    </div>
-    <div id="code-list"></div>
+    <div id="student-list"></div>
   </section>
 
 </main>
@@ -631,19 +637,9 @@
   <div class="modal">
     <button class="modal-close" id="login-close" type="button" aria-label="Fermer">×</button>
     <h2 id="login-title">Zone étudiant</h2>
-    <p class="sub">Deux étapes : fais d'abord ta demande d'inscription ci-dessous, puis active ton accès avec le code reçu par courriel après l'approbation de ton paiement.</p>
+    <p class="sub">Inscris-toi ci-dessous : ton code d'accès est généré immédiatement, sans attente ni approbation. Active ensuite ton accès avec ce code — le contenu exclusif se débloque après ton paiement.</p>
     <div class="form-error" id="login-error" role="alert" hidden></div>
-    <div class="form-ok" id="demande-ok" hidden></div>
-    <h3 style="font-size:17px;margin-bottom:10px">J'ai reçu mon code — activer mon accès</h3>
-    <form id="form-login">
-      <label class="f"><span>Ton nom *</span><input required id="login-nom" type="text" autocomplete="name" placeholder="Ex. : ton prénom et ton nom" /></label>
-      <label class="f"><span>Ton courriel *</span><input required id="login-courriel" type="email" autocomplete="email" placeholder="ton@courriel.com" /></label>
-      <label class="f"><span>Code d'accès reçu par courriel *</span><input required id="login-code" type="text" autocomplete="off" placeholder="Ex. : VOCALEKS-AB12CD" style="text-transform:uppercase" /></label>
-      <button class="btn btn-grad" type="submit" style="width:100%">Activer mon accès →</button>
-    </form>
-    <div class="modal-divider">Pas encore de code ?</div>
-    <h3 style="font-size:17px;margin-bottom:10px">Demande d'inscription</h3>
-    <p class="muted small" style="margin:0 0 14px">Envoie ta demande avec la formule choisie. Après réception et vérification de ton paiement Interac, Alexandre approuvera ta demande et tu recevras ton code d'accès par courriel.</p>
+    <h3 style="font-size:17px;margin-bottom:10px">1 · Inscription — ton code, tout de suite</h3>
     <form id="form-demande">
       <label class="f"><span>Ton nom *</span><input required id="dem-nom" type="text" autocomplete="name" placeholder="Ex. : ton prénom et ton nom" /></label>
       <label class="f"><span>Ton courriel *</span><input required id="dem-courriel" type="email" autocomplete="email" placeholder="ton@courriel.com" /></label>
@@ -655,8 +651,25 @@
           <option value="Cohorte fondatrice — 39 $/mois">Cohorte fondatrice — 39 $/mois</option>
         </select>
       </label>
-      <button class="btn btn-ghost" type="submit" style="width:100%">Envoyer ma demande d'inscription</button>
-      <p class="muted small" style="margin:12px 0 0;text-align:center">Ta demande restera « en attente d'approbation » jusqu'à la vérification du paiement.<br />Une question ? Écris à <a href="mailto:vocaleks@outlook.com">vocaleks@outlook.com</a>.</p>
+      <button class="btn btn-grad" type="submit" style="width:100%">M'inscrire et générer mon code</button>
+      <p class="muted small" style="margin:12px 0 0;text-align:center">Ton code est créé dès l'inscription, même sans paiement. Le contenu exclusif — capsules, retours vidéo, séances de coaching — se débloque dès qu'Alexandre confirme la réception de ton paiement Interac.<br />Une question ? Écris à <a href="mailto:vocaleks@outlook.com">vocaleks@outlook.com</a>.</p>
+    </form>
+    <div id="inscription-result" hidden style="margin-top:18px">
+      <div class="form-ok" id="insc-ok" style="margin-bottom:0"></div>
+      <div class="code-box"><span class="code-big" id="insc-code">VOCALEKS-XXXXXX</span></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-grad" id="btn-mail-insc" href="#">Recevoir mon code par courriel</a>
+        <button class="btn btn-ghost" type="button" id="btn-copy-insc">Copier le code</button>
+      </div>
+      <p class="muted small" style="margin:12px 0 0">Garde ce code précieusement : il est personnel et ne peut être activé qu'une seule fois. Tes informations sont déjà remplies dans le formulaire d'activation ci-dessous.</p>
+    </div>
+    <div class="modal-divider">Tu as déjà ton code ?</div>
+    <h3 style="font-size:17px;margin-bottom:10px">2 · Activer mon accès</h3>
+    <form id="form-login">
+      <label class="f"><span>Ton nom *</span><input required id="login-nom" type="text" autocomplete="name" placeholder="Ex. : ton prénom et ton nom" /></label>
+      <label class="f"><span>Ton courriel *</span><input required id="login-courriel" type="email" autocomplete="email" placeholder="ton@courriel.com" /></label>
+      <label class="f"><span>Code d'accès *</span><input required id="login-code" type="text" autocomplete="off" placeholder="Ex. : VOCALEKS-AB12CD" style="text-transform:uppercase" /></label>
+      <button class="btn btn-grad" type="submit" style="width:100%">Activer mon accès →</button>
     </form>
   </div>
 </div>
@@ -689,18 +702,33 @@
     setTimeout(function(){ var n=$("#login-nom"); if(n) n.focus(); }, 50);
   }
   function closeLogin(){ loginOverlay.classList.remove("open"); }
+  function applyLocks(){
+    var locked = !!(currentStudent && !currentStudent.paid);
+    ["capsules","seances","retours"].forEach(function(name){
+      var p = $("#panel-"+name);
+      if(!p) return;
+      p.classList.toggle("locked", locked);
+      var n = p.querySelector(".lock-notice");
+      if(n) n.hidden = !locked;
+    });
+    var note = $("#student-lock-note");
+    if(note) note.hidden = !locked;
+  }
   function renderStudent(){
     var space = $("#student-space");
     if(currentStudent){
       space.hidden = false;
       var prenom = currentStudent.nom.split(" ")[0];
       $("#student-welcome").textContent = "Bonjour, " + prenom + " ! 👋";
-      $("#student-meta").textContent = "Connecté comme " + currentStudent.nom + " · " + currentStudent.courriel + (currentStudent.formule ? " · Formule : " + currentStudent.formule : "") + " — voici ton espace personnel VOCALEKS.";
+      $("#student-meta").textContent = "Connecté comme " + currentStudent.nom + " · " + currentStudent.courriel + (currentStudent.formule ? " · Formule : " + currentStudent.formule : "") +
+        (currentStudent.paid ? " · Paiement confirmé ✔ — ton contenu exclusif est débloqué." : " · Paiement en attente — ton contenu exclusif est verrouillé pour le moment.") +
+        " Voici ton espace personnel VOCALEKS.";
       btnZone.textContent = "🎓 " + prenom + " · Mon espace";
     } else {
       space.hidden = true;
       btnZone.textContent = "🎓 Zone étudiant · Se connecter";
     }
+    applyLocks();
   }
   function logoutStudent(){
     currentStudent = null;
@@ -720,19 +748,20 @@
     var errBox = $("#login-error");
     function refuse(msg){ errBox.textContent = msg; errBox.hidden = false; toast(msg); }
     errBox.hidden = true;
-    $("#demande-ok").hidden = true;
     if(!nom || !courriel || !codeSaisi){ refuse("Entre ton nom, ton courriel et ton code d'accès pour activer ton accès."); return; }
     var found = null;
-    accessCodes.forEach(function(c){ if(c.code === codeSaisi) found = c; });
-    if(!found){ refuse("Code invalide : ce code d'accès n'existe pas. Vérifie le code reçu par courriel et réessaie — ou écris à vocaleks@outlook.com."); return; }
+    students.forEach(function(c){ if(c.code === codeSaisi) found = c; });
+    if(!found){ refuse("Code invalide : ce code d'accès n'existe pas. Vérifie le code généré à ton inscription et réessaie — ou écris à vocaleks@outlook.com."); return; }
     if(found.statut === "activé"){ refuse("Ce code a déjà été utilisé pour activer un accès. Si c'est bien le tien et que tu n'arrives pas à te connecter, écris à vocaleks@outlook.com."); return; }
     found.statut = "activé";
-    renderCodes();
-    currentStudent = { nom: nom, courriel: courriel, formule: found.formule };
+    renderStudents();
+    currentStudent = { nom: nom, courriel: courriel, formule: found.formule, code: found.code, paid: !!found.paiement };
     closeLogin();
     renderStudent();
     goTo("accueil");
-    toast("Bienvenue, " + nom.split(" ")[0] + " ! Ton accès à la zone étudiant est activé ✔");
+    toast(currentStudent.paid
+      ? "Bienvenue, " + nom.split(" ")[0] + " ! Ton accès est activé et ton contenu exclusif est débloqué ✔"
+      : "Bienvenue, " + nom.split(" ")[0] + " ! Ton accès est activé ✔ Ton contenu exclusif se débloquera après ton paiement.");
     this.reset();
   });
 
@@ -948,23 +977,22 @@
     toast("Pratique ajoutée à ton journal ✔ Beau travail !");
   });
 
-  /* ---------- Demandes d'inscription et codes d'accès (côté coach) ---------- */
-  var demandes = [];    /* demandes en attente d'approbation */
-  var accessCodes = []; /* codes émis : statut "envoyé", puis "activé" quand l'élève l'utilise */
-  var lastCode = null;
+  /* ---------- Inscriptions, codes d'accès et paiements (côté coach) ---------- */
+  var students = [];    /* élèves inscrits : code généré dès l'inscription ; paiement=false tant que le contenu exclusif reste verrouillé */
+  var lastInscription = null;
   function genCode(){
     var chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", code, exists, i;
     do {
       code = "VOCALEKS-";
       for(i=0;i<6;i++){ code += chars.charAt(Math.floor(Math.random()*chars.length)); }
-      exists = accessCodes.some(function(c){ return c.code===code; });
+      exists = students.some(function(c){ return c.code===code; });
     } while(exists);
     return code;
   }
   function codeMailto(entry){
     var prenom = entry.nom.split(" ")[0];
     var subject = "Ton code d'accès VOCALEKS — Zone étudiant";
-    var body = "Bonjour " + prenom + ",\n\nBonne nouvelle : ton inscription à la Zone étudiant VOCALEKS est approuvée (formule : " + entry.formule + "). Ton paiement Interac a bien été reçu.\n\nVoici ton code d'accès personnel :\n\n" + entry.code + "\n\nPour activer ton accès :\n1. Ouvre la plateforme VOCALEKS Coaching.\n2. Clique sur « Zone étudiant · Se connecter » en haut de la page.\n3. Entre ton nom, ton courriel et ton code d'accès, puis clique sur « Activer mon accès ».\n\nTon code est personnel et ne peut être activé qu'une seule fois — garde ce courriel précieusement.\n\nBon chant !\nAlexandre Guimond — VOCALEKS, Académie de chant\nvocaleks@outlook.com";
+    var body = "Bonjour " + prenom + ",\n\nMerci pour ton inscription à la Zone étudiant VOCALEKS (formule : " + entry.formule + ") ! Ton code d'accès est généré dès maintenant, le voici :\n\n" + entry.code + "\n\nPour activer ton accès :\n1. Ouvre la plateforme VOCALEKS Coaching.\n2. Clique sur « Zone étudiant · Se connecter » en haut de la page.\n3. Entre ton nom, ton courriel et ton code d'accès, puis clique sur « Activer mon accès ».\n\nTu peux entrer dans ta Zone étudiant dès maintenant. Le contenu exclusif — catalogue des capsules, retours vidéo et séances de coaching — se débloquera dès la réception de ton paiement Interac, qu'Alexandre confirmera de son côté.\n\nTon code est personnel et ne peut être activé qu'une seule fois — garde ce courriel précieusement.\n\nBon chant !\nAlexandre Guimond — VOCALEKS, Académie de chant\nvocaleks@outlook.com";
     return ("mailto:" + entry.courriel + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body)).replace(/'/g, "%27");
   }
   function fallbackCopy(text){
@@ -980,88 +1008,66 @@
       navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text); done(); });
     } else { fallbackCopy(text); done(); }
   }
-  function renderDemandes(){
-    $("#demande-empty").style.display = demandes.length ? "none" : "block";
-    var list = $("#demande-list"); list.innerHTML = "";
-    demandes.forEach(function(d){
+  function renderStudents(){
+    $("#student-empty").style.display = students.length ? "none" : "block";
+    var list = $("#student-list"); list.innerHTML = "";
+    students.slice().reverse().forEach(function(c){
       var row = document.createElement("div"); row.className = "item-row";
-      row.innerHTML = "<div><b>" + esc(d.nom) + "</b> — " + esc(d.formule) + "<br /><span class='muted'>" +
-        esc(d.courriel) + "<br />Demande reçue le " + fmtDate(d.date) + " · Statut : en attente d'approbation (paiement Interac à vérifier)</span></div>" +
+      row.innerHTML = "<div><b>" + esc(c.nom) + "</b> — " + esc(c.formule) + "<br /><span class='muted'>" +
+        esc(c.courriel) + "<br />Code : <strong>" + esc(c.code) + "</strong> · Inscrit le " + fmtDate(c.date) + "</span><br />" +
+        "<span class='pill " + (c.statut==="activé" ? "used" : "sent") + "'>Code " + (c.statut==="activé" ? "activé" : "envoyé") + "</span> " +
+        "<span class='pill " + (c.paiement ? "paid" : "unpaid") + "'>" + (c.paiement ? "Payé ✔ — contenu débloqué" : "Paiement en attente — contenu verrouillé") + "</span></div>" +
         "<div style='display:flex;gap:8px;flex:none;flex-wrap:wrap'>" +
-        "<button class='btn btn-grad' style='min-height:44px;padding:9px 16px' data-approve='" + d.id + "'>Approuver</button>" +
-        "<button class='del' data-refuse='" + d.id + "'>Refuser</button></div>";
-      list.appendChild(row);
-    });
-    list.querySelectorAll("[data-approve]").forEach(function(b){
-      b.addEventListener("click", function(){
-        var id = b.getAttribute("data-approve");
-        var d = null;
-        demandes.forEach(function(x){ if(String(x.id)===String(id)) d = x; });
-        if(!d) return;
-        demandes = demandes.filter(function(x){ return String(x.id)!==String(id); });
-        var entry = { id: nextId++, code: genCode(), nom: d.nom, courriel: d.courriel, formule: d.formule,
-          date: new Date().toISOString().slice(0,10), statut: "envoyé" };
-        accessCodes.push(entry);
-        lastCode = entry;
-        renderDemandes(); renderCodes(); renderLastCode();
-        toast("Demande approuvée ✔ Code généré pour " + d.nom.split(" ")[0] + " : " + entry.code);
-        var box = $("#last-code-box"); if(box) box.scrollIntoView({behavior:"smooth", block:"center"});
-      });
-    });
-    list.querySelectorAll("[data-refuse]").forEach(function(b){
-      b.addEventListener("click", function(){
-        var id = b.getAttribute("data-refuse");
-        demandes = demandes.filter(function(x){ return String(x.id)!==String(id); });
-        renderDemandes();
-        toast("Demande refusée et retirée de la liste.");
-      });
-    });
-  }
-  function renderLastCode(){
-    var box = $("#last-code-box");
-    if(!lastCode){ box.hidden = true; return; }
-    box.hidden = false;
-    $("#last-code-title").textContent = "Code d'accès pour " + lastCode.nom;
-    $("#last-code-value").textContent = lastCode.code;
-    $("#last-code-meta").textContent = lastCode.formule + " · Généré le " + fmtDate(lastCode.date) + " · À envoyer à " + lastCode.courriel + " — l'élève l'utilisera pour activer son accès à la Zone étudiant.";
-    $("#btn-mail-last").setAttribute("href", codeMailto(lastCode));
-  }
-  $("#btn-copy-last").addEventListener("click", function(){ if(lastCode) copyText(lastCode.code); });
-  function renderCodes(){
-    $("#code-empty").style.display = accessCodes.length ? "none" : "block";
-    var list = $("#code-list"); list.innerHTML = "";
-    accessCodes.slice().reverse().forEach(function(c){
-      var row = document.createElement("div"); row.className = "item-row";
-      row.innerHTML = "<div><b>" + esc(c.code) + "</b> — " + esc(c.nom) + "<br /><span class='muted'>" +
-        esc(c.formule) + " · " + esc(c.courriel) + "<br />Émis le " + fmtDate(c.date) + "</span> " +
-        "<span class='pill " + (c.statut==="activé" ? "used" : "sent") + "'>" + (c.statut==="activé" ? "Activé" : "Envoyé") + "</span></div>" +
-        "<div style='display:flex;gap:8px;flex:none;flex-wrap:wrap'>" +
-        "<button class='del' data-copy-code='" + esc(c.code) + "'>Copier</button>" +
+        (c.paiement ? "" : "<button class='btn btn-grad' style='min-height:44px;padding:9px 16px' data-mark-paid='" + c.id + "'>Marquer payé</button>") +
+        "<button class='del' data-copy-code='" + esc(c.code) + "'>Copier le code</button>" +
         "<a class='del' style='text-decoration:none;display:inline-flex;align-items:center' href='" + esc(codeMailto(c)) + "'>Envoyer par courriel</a></div>";
       list.appendChild(row);
+    });
+    list.querySelectorAll("[data-mark-paid]").forEach(function(b){
+      b.addEventListener("click", function(){
+        var id = b.getAttribute("data-mark-paid");
+        var entry = null;
+        students.forEach(function(x){ if(String(x.id)===String(id)) entry = x; });
+        if(!entry || entry.paiement) return;
+        entry.paiement = true;
+        renderStudents();
+        if(currentStudent && currentStudent.code === entry.code){
+          currentStudent.paid = true;
+          renderStudent();
+        }
+        toast("Paiement confirmé pour " + entry.nom.split(" ")[0] + " ✔ Tout son contenu exclusif est débloqué.");
+      });
     });
     list.querySelectorAll("[data-copy-code]").forEach(function(b){
       b.addEventListener("click", function(){ copyText(b.getAttribute("data-copy-code")); });
     });
   }
+  $("#btn-copy-insc").addEventListener("click", function(){ if(lastInscription) copyText(lastInscription.code); });
   $("#form-demande").addEventListener("submit", function(e){
     e.preventDefault();
     var nom = $("#dem-nom").value.trim();
     var courriel = $("#dem-courriel").value.trim();
     var formule = $("#dem-formule").value;
-    if(!nom || !courriel){ toast("Entre ton nom et ton courriel pour envoyer ta demande."); return; }
-    demandes.push({ id: nextId++, nom: nom, courriel: courriel, formule: formule, date: new Date().toISOString().slice(0,10) });
-    renderDemandes();
-    var ok = $("#demande-ok");
-    ok.textContent = "✔ Demande envoyée, " + nom.split(" ")[0] + " ! Elle est en attente d'approbation : dès que ton paiement Interac sera reçu et vérifié, tu recevras ton code d'accès par courriel à " + courriel + ".";
-    ok.hidden = false;
+    if(!nom || !courriel){ toast("Entre ton nom et ton courriel pour t'inscrire."); return; }
+    var entry = { id: nextId++, code: genCode(), nom: nom, courriel: courriel, formule: formule,
+      date: new Date().toISOString().slice(0,10), statut: "envoyé", paiement: false };
+    students.push(entry);
+    lastInscription = entry;
+    renderStudents();
+    $("#insc-ok").textContent = "✔ Inscription confirmée, " + nom.split(" ")[0] + " ! Ton code d'accès est généré — aucun paiement requis pour le recevoir. Le contenu exclusif se débloquera après ton paiement Interac.";
+    $("#insc-code").textContent = entry.code;
+    $("#btn-mail-insc").setAttribute("href", codeMailto(entry));
+    $("#inscription-result").hidden = false;
     $("#login-error").hidden = true;
-    toast("Demande d'inscription envoyée ✔ En attente d'approbation.");
+    $("#login-nom").value = nom;
+    $("#login-courriel").value = courriel;
+    $("#login-code").value = entry.code;
+    toast("Inscription confirmée ✔ Ton code d'accès : " + entry.code);
     this.reset();
   });
 
   /* ---------- Rendu initial ---------- */
-  renderCapsules(); renderProgress(); renderSeances(); renderRetours(); renderJournal(); renderDemandes(); renderCodes();
+  renderCapsules(); renderProgress(); renderSeances(); renderRetours(); renderJournal(); renderStudents();
 })();
 </script>
 </body>
