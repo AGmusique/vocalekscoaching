@@ -665,9 +665,18 @@
     </div>
     <div class="modal-divider">Tu as déjà ton code ?</div>
     <h3 style="font-size:17px;margin-bottom:10px">2 · Activer mon accès</h3>
+    <p class="muted small" style="margin:0 0 12px">Tu as reçu ton code à la confirmation de ton inscription sur le site VOCALEKS ? Entre-le ici : il est accepté même s'il n'a pas été généré sur cette plateforme.</p>
     <form id="form-login">
       <label class="f"><span>Ton nom *</span><input required id="login-nom" type="text" autocomplete="name" placeholder="Ex. : ton prénom et ton nom" /></label>
       <label class="f"><span>Ton courriel *</span><input required id="login-courriel" type="email" autocomplete="email" placeholder="ton@courriel.com" /></label>
+      <label class="f"><span>Formule choisie à l'inscription *</span>
+        <select id="login-formule">
+          <option value="Capsules vidéo — 52 $/mois">Capsules vidéo — 52 $/mois</option>
+          <option value="Académie — 59 $/mois">Académie — 59 $/mois</option>
+          <option value="Coaching+ — 119 $/mois">Coaching+ — 119 $/mois</option>
+          <option value="Cohorte fondatrice — 39 $/mois">Cohorte fondatrice — 39 $/mois</option>
+        </select>
+      </label>
       <label class="f"><span>Code d'accès *</span><input required id="login-code" type="text" autocomplete="off" placeholder="Ex. : VOCALEKS-AB12CD" style="text-transform:uppercase" /></label>
       <button class="btn btn-grad" type="submit" style="width:100%">Activer mon accès →</button>
     </form>
@@ -751,11 +760,23 @@
     if(!nom || !courriel || !codeSaisi){ refuse("Entre ton nom, ton courriel et ton code d'accès pour activer ton accès."); return; }
     var found = null;
     students.forEach(function(c){ if(c.code === codeSaisi) found = c; });
-    if(!found){ refuse("Code invalide : ce code d'accès n'existe pas. Vérifie le code généré à ton inscription et réessaie — ou écris à vocaleks@outlook.com."); return; }
-    if(found.statut === "activé"){ refuse("Ce code a déjà été utilisé pour activer un accès. Si c'est bien le tien et que tu n'arrives pas à te connecter, écris à vocaleks@outlook.com."); return; }
-    found.statut = "activé";
-    renderStudents();
-    currentStudent = { nom: nom, courriel: courriel, formule: found.formule, code: found.code, paid: !!found.paiement };
+    if(found){
+      if(found.statut === "activé"){ refuse("Ce code a déjà été utilisé pour activer un accès. Si c'est bien le tien et que tu n'arrives pas à te connecter, écris à vocaleks@outlook.com."); return; }
+      found.statut = "activé";
+      renderStudents();
+      currentStudent = { nom: nom, courriel: courriel, formule: found.formule, code: found.code, paid: !!found.paiement };
+    } else if(!/^VOCALEKS-[A-Z0-9]{6}$/.test(codeSaisi)){
+      refuse("Code mal formé : ton code d'accès doit suivre le format VOCALEKS-XXXXXX — le mot VOCALEKS, un tiret, puis 6 lettres ou chiffres, comme le code affiché à la confirmation de ton inscription. Vérifie-le et réessaie.");
+      return;
+    } else {
+      /* Code bien formé reçu du site d'inscription : on crée l'élève ici même,
+         paiement non payé — son contenu exclusif reste verrouillé jusqu'au « Marquer payé » du coach. */
+      var entry = { id: nextId++, code: codeSaisi, nom: nom, courriel: courriel, formule: $("#login-formule").value,
+        date: new Date().toISOString().slice(0,10), statut: "activé", paiement: false };
+      students.push(entry);
+      renderStudents();
+      currentStudent = { nom: nom, courriel: courriel, formule: entry.formule, code: entry.code, paid: false };
+    }
     closeLogin();
     renderStudent();
     goTo("accueil");
